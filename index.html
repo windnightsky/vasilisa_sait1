@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Для Василисы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            width: 100%;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            color: #4b5563;
+            display: inline-block;
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #f093fb, #f5576c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .compliment-block {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .compliment-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .compliment-list span {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #9d174d;
+        }
+        .game-section {
+            background: #f9fafb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .difficulty-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .diff-btn {
+            background: #e5e7eb;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .diff-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .game-info {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .info-card {
+            background: white;
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+        .info-label {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+        .info-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1f2937;
+        }
+        .input-group {
+            display: flex;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+        #guessInput {
+            flex: 1;
+            padding: 0.9rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 1rem;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #ec489a);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 1rem;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-secondary {
+            width: 100%;
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        .btn-hint {
+            flex: 1;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .button-group {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 0.5rem;
+        }
+        .message-area {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+        .score {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 1rem;
+            font-weight: 600;
+            color: #8b5cf6;
+        }
+        .signature {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #8b5cf6;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1rem;
+        }
+        @media (max-width: 500px) {
+            .card { padding: 1.5rem; }
+            .input-group { flex-direction: column; }
+            .button-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn active">🎮 Игра</a>
+                <a href="letter.html" class="nav-btn">💌 Мои чувства</a>
+            </div>
+            
+            <h1>Василиса, <span class="highlight">ты 🔥</span></h1>
+            
+            <div class="compliment-block" id="complimentBlock">
+                <p>🌟 Самая умная, красивая и харизматичная 🌟</p>
+            </div>
+            
+            <div class="compliment-list">
+                <span>🧠 Умная</span>
+                <span>💎 Красивая</span>
+                <span>🐰 Милая</span>
+                <span>✨ Харизматичная</span>
+                <span>🎿 Лыжница</span>
+                <span>💅 Маникюр</span>
+            </div>
+            
+            <div class="game-section">
+                <h2>🎲 Угадай число 🎲</h2>
+                
+                <div class="difficulty-buttons">
+                    <button data-diff="easy" class="diff-btn">❄️ Лёгкий (1-30, 10 попыток)</button>
+                    <button data-diff="medium" class="diff-btn active">⛷️ Средний (1-50, 7 попыток)</button>
+                    <button data-diff="hard" class="diff-btn">💅 Сложный (1-100, 5 попыток)</button>
+                </div>
+                
+                <div class="game-info">
+                    <div class="info-card">
+                        <span class="info-label">Диапазон</span>
+                        <span class="info-value" id="rangeDisplay">1–50</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Попытки</span>
+                        <span class="info-value" id="attemptsDisplay">7</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Победы 🏆</span>
+                        <span class="info-value" id="scoreDisplay">0</span>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="number" id="guessInput" placeholder="Введи число...">
+                    <button id="guessBtn" class="btn-primary">✨ Угадать</button>
+                </div>
+                
+                <div id="messageArea" class="message-area">
+                    👋 Введи число и нажми "Угадать"
+                </div>
+                
+                <div class="button-group">
+                    <button id="newGameBtn" class="btn-secondary">🔄 Новая игра</button>
+                    <button id="hintBtn" class="btn-hint">💡 Подсказка</button>
+                </div>
+            </div>
+            
+            <div class="score" id="scoreMessage">
+                🏆 Побед пока нет, но всё впереди!
+            </div>
+            
+            <div class="signature">
+                <p>❤️ для Василисы ❤️</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentDifficulty = 'medium';
+        let winCount = localStorage.getItem('vasilisaWins') ? parseInt(localStorage.getItem('vasilisaWins')) : 0;
+        
+        let secretNumber = 0;
+        let attemptsLeft = 0;
+        let rangeMin = 1;
+        let rangeMax = 50;
+        
+        const compliments = [
+            "Ты сегодня особенно красива 💫",
+            "Твой ум — это суперсила 🧠",
+            "Ты делаешь этот мир ярче ✨",
+            "Твоя улыбка — как солнце ☀️",
+            "Твой маникюр всегда идеален 💅",
+            "На лыжах ты — огонь 🎿",
+            "Твоя харизма завораживает 🌟",
+            "С тобой всегда весело 😊"
+        ];
+        
+        function updateScore() {
+            document.getElementById('scoreDisplay').innerText = winCount;
+            const msg = document.getElementById('scoreMessage');
+            if (winCount === 0) msg.innerHTML = '🏆 Побед пока нет, но всё впереди!';
+            else if (winCount === 1) msg.innerHTML = '🏆 Ты уже победила 1 раз! Так держать!';
+            else msg.innerHTML = `🏆 Василиса, у тебя уже ${winCount} побед! Ты чемпионка! 🎉`;
+        }
+        
+        function randomCompliment() {
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            document.getElementById('complimentBlock').innerHTML = `<p>✨ ${compliments[randomIndex]} ✨</p>`;
+        }
+        
+        function newGame(difficulty = currentDifficulty) {
+            let settings = {
+                easy: { min: 1, max: 30, attempts: 10 },
+                medium: { min: 1, max: 50, attempts: 7 },
+                hard: { min: 1, max: 100, attempts: 5 }
+            };
+            let s = settings[difficulty];
+            rangeMin = s.min;
+            rangeMax = s.max;
+            secretNumber = Math.floor(Math.random() * (s.max - s.min + 1)) + s.min;
+            attemptsLeft = s.attempts;
+            
+            document.getElementById('rangeDisplay').innerText = `${s.min}–${s.max}`;
+            document.getElementById('attemptsDisplay').innerText = s.attempts;
+            document.getElementById('guessBtn').disabled = false;
+            document.getElementById('messageArea').innerHTML = '✨ Новая игра! Введи число ✨';
+            document.getElementById('messageArea').style.borderLeftColor = '#3b82f6';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').focus();
+        }
+        
+        function makeGuess() {
+            const input = document.getElementById('guessInput');
+            const guess = parseInt(input.value);
+            
+            if (isNaN(guess)) {
+                showMessage('❄️ Введи число!', '#f59e0b');
+                return;
+            }
+            
+            if (guess == secretNumber) {
+                winCount++;
+                localStorage.setItem('vasilisaWins', winCount);
+                updateScore();
+                showMessage(`🎉 Ура! Ты угадала ${secretNumber}! Ты супер! 🎉`, '#10b981', true);
+                document.getElementById('guessBtn').disabled = true;
+                createConfetti();
+                randomCompliment();
+                return;
+            }
+            
+            attemptsLeft--;
+            document.getElementById('attemptsDisplay').innerText = attemptsLeft;
+            
+            if (attemptsLeft == 0) {
+                showMessage(`😢 Попытки кончились. Загадано было ${secretNumber}. Сыграем ещё? 💅✨`, '#ef4444', true);
+                document.getElementById('guessBtn').disabled = true;
+                return;
+            }
+            
+            const hint = guess < secretNumber ? '📈 Больше' : '📉 Меньше';
+            showMessage(`${hint} | Осталось попыток: ${attemptsLeft}`, '#8b5cf6');
+            
+            input.value = '';
+            input.focus();
+        }
+        
+        function showMessage(msg, color, isFinal = false) {
+            const area = document.getElementById('messageArea');
+            area.innerHTML = msg;
+            area.style.borderLeftColor = color;
+            area.style.color = color;
+        }
+        
+        function getHint() {
+            const optimal = Math.floor((rangeMin + rangeMax) / 2);
+            showMessage(`💡 Подсказка: попробуй число ${optimal} (середина диапазона) 😉`, '#f59e0b');
+        }
+        
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const conf = document.createElement('div');
+                conf.innerHTML = '🎉';
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + '%';
+                conf.style.top = '-10px';
+                conf.style.fontSize = Math.random() * 20 + 10 + 'px';
+                conf.style.pointerEvents = 'none';
+                conf.style.animation = 'confettiFall 2s ease-out forwards';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 2000);
+            }
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentDifficulty = btn.dataset.diff;
+                newGame(currentDifficulty);
+            });
+        });
+        
+        document.getElementById('guessBtn').addEventListener('click', makeGuess);
+        document.getElementById('newGameBtn').addEventListener('click', () => newGame(currentDifficulty));
+        document.getElementById('hintBtn').addEventListener('click', getHint);
+        document.getElementById('guessInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') makeGuess();
+        });
+        
+        updateScore();
+        randomCompliment();
+        newGame('medium');
+    </script>
+</body>
+</html>
